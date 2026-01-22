@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Task - TaskMate</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="tasks.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="font-sans bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="../dashboard/dashboard.html" class="flex items-center space-x-2">
+                        <i class="fas fa-tasks text-blue-600 text-2xl"></i>
+                        <span class="text-xl font-bold text-gray-900">TaskMate</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="../dashboard/dashboard.html" 
+                       class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-arrow-left mr-1"></i>
+                        Back to Dashboard
+                    </a>
+                    <div id="userMenu" class="relative">
+                        <button id="userMenuButton" 
+                                class="flex items-center space-x-2 text-gray-700 hover:text-gray-900">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-blue-600"></i>
+                            </div>
+                            <span id="userName" class="hidden md:inline">User</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto py-8 px-4">
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+            <!-- Header -->
+            <div class="p-6 border-b border-gray-200">
+                <h1 class="text-2xl font-bold text-gray-900" id="pageTitle">Create New Task</h1>
+                <p class="text-gray-600 mt-1">Fill in the details below to create a new task</p>
+            </div>
+
+            <!-- Task Form -->
+            <form id="taskForm" class="p-6 space-y-6">
+                <!-- Task Title -->
+                <div>
+                    <label for="taskTitle" class="block text-sm font-medium text-gray-700 mb-2">
+                        Task Title *
+                    </label>
+                    <input type="text" id="taskTitle" name="title" required
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                           placeholder="Enter task title">
+                </div>
+
+                <!-- Task Description -->
+                <div>
+                    <label for="taskDescription" class="block text-sm font-medium text-gray-700 mb-2">
+                        Description
+                    </label>
+                    <textarea id="taskDescription" name="description" rows="4"
+                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                              placeholder="Enter task description (optional)"></textarea>
+                </div>
+
+                <!-- Priority and Status -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="taskPriority" class="block text-sm font-medium text-gray-700 mb-2">
+                            Priority *
+                        </label>
+                        <select id="taskPriority" name="priority" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="taskStatus" class="block text-sm font-medium text-gray-700 mb-2">
+                            Status *
+                        </label>
+                        <select id="taskStatus" name="status" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                            <option value="pending" selected>Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Due Date -->
+                <div>
+                    <label for="dueDate" class="block text-sm font-medium text-gray-700 mb-2">
+                        Due Date
+                    </label>
+                    <input type="date" id="dueDate" name="dueDate"
+                           class="w-full md:w-1/2 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <!-- Assign To (for teams) -->
+                <div>
+                    <label for="assignTo" class="block text-sm font-medium text-gray-700 mb-2">
+                        Assign To (Optional)
+                    </label>
+                    <select id="assignTo" name="assignTo"
+                            class="w-full md:w-1/2 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                        <option value="">Unassigned</option>
+                        <!-- Team members will be loaded here -->
+                    </select>
+                </div>
+
+                <!-- Labels/Tags -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Tags (Optional)
+                    </label>
+                    <div class="flex flex-wrap gap-2 mb-2" id="tagsContainer">
+                        <!-- Tags will be added here -->
+                    </div>
+                    <div class="flex">
+                        <input type="text" id="newTag" 
+                               class="flex-1 px-4 py-2 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                               placeholder="Add a tag">
+                        <button type="button" id="addTagBtn" 
+                                class="bg-gray-200 text-gray-700 px-4 py-2 rounded-r-lg hover:bg-gray-300 transition">
+                            Add
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                    <button type="button" onclick="window.location.href='../dashboard/dashboard.html'"
+                            class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" id="submitBtn"
+                            class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        Save Task
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success/Error Messages -->
+        <div id="messageContainer" class="mt-4 hidden p-4 rounded-lg">
+            <div class="flex items-center">
+                <i id="messageIcon" class="mr-2"></i>
+                <p id="messageText" class="text-sm"></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/auth-handler.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="tasks.js"></script>
+</body>
+</html>
