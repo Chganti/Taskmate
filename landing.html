@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to TaskMate</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="font-sans bg-gray-50">
+    <div class="min-h-screen flex flex-col">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <a href="index.html" class="flex items-center space-x-2">
+                                <i class="fas fa-tasks text-blue-600 text-2xl"></i>
+                                <span class="text-xl font-bold text-gray-900">TaskMate</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <a href="auth/login.html" 
+                           class="ml-4 px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900">
+                            Sign In
+                        </a>
+                        <a href="auth/signup.html" 
+                           class="ml-4 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700">
+                            Sign Up Free
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <main class="flex-grow">
+            <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
+                <div class="text-center">
+                    <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+                        Welcome to TaskMate
+                    </h1>
+                    <p class="mt-5 max-w-xl mx-auto text-xl text-gray-500">
+                        The ultimate task management solution for individuals and teams. 
+                        Organize, prioritize, and collaborate in real-time.
+                    </p>
+                </div>
+                
+                <!-- Feature Grid -->
+                <div class="mt-20">
+                    <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Everything You Need to Stay Productive</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="text-blue-600 mb-4">
+                                <i class="fas fa-tasks text-3xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">Task Management</h3>
+                            <p class="text-gray-600">Create, edit, and organize tasks with ease. Set priorities and deadlines.</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="text-green-600 mb-4">
+                                <i class="fas fa-users text-3xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">Team Collaboration</h3>
+                            <p class="text-gray-600">Work together seamlessly with shared boards and real-time updates.</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="text-purple-600 mb-4">
+                                <i class="fas fa-chart-pie text-3xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">Progress Tracking</h3>
+                            <p class="text-gray-600">Monitor your productivity with detailed analytics and reports.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="mt-20 text-center">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Ready to get started?</h3>
+                    <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="auth/signup.html" 
+                           class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:py-4 md:text-lg md:px-10">
+                            Create Free Account
+                        </a>
+                        <a href="auth/login.html" 
+                           class="inline-flex items-center justify-center px-8 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 md:py-4 md:text-lg md:px-10">
+                            Sign In
+                        </a>
+                    </div>
+                    <p class="mt-4 text-sm text-gray-600">
+                        No credit card required • Free 14-day trial
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200">
+            <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                <div class="text-center text-gray-500 text-sm">
+                    <p>© 2024 TaskMate. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="js/firebase-config.js"></script>
+</body>
+</html>

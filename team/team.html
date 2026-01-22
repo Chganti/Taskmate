@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team - TaskMate</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="team.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="font-sans bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="../dashboard/dashboard.html" class="flex items-center space-x-2">
+                        <i class="fas fa-tasks text-blue-600 text-2xl"></i>
+                        <span class="text-xl font-bold text-gray-900">TaskMate</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="../dashboard/dashboard.html" 
+                       class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-arrow-left mr-1"></i>
+                        Back to Dashboard
+                    </a>
+                    <div id="userMenu" class="relative">
+                        <button id="userMenuButton" 
+                                class="flex items-center space-x-2 text-gray-700 hover:text-gray-900">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-blue-600"></i>
+                            </div>
+                            <span id="userName" class="hidden md:inline">User</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-8 px-4">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Team Management</h1>
+            <p class="text-gray-600 mt-2">Manage your team members and collaborate on tasks</p>
+        </div>
+
+        <!-- Team Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">Team Members</p>
+                        <h3 id="teamMembersCount" class="text-3xl font-bold text-gray-900 mt-2">0</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-users text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">Active Tasks</p>
+                        <h3 id="activeTasksCount" class="text-3xl font-bold text-gray-900 mt-2">0</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-tasks text-green-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">Completed Today</p>
+                        <h3 id="completedTodayCount" class="text-3xl font-bold text-gray-900 mt-2">0</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-check-circle text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Management -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Team Members List -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold text-gray-900">Team Members</h2>
+                            <button onclick="showInviteModal()" 
+                                    class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition flex items-center">
+                                <i class="fas fa-user-plus mr-2"></i>
+                                Invite Member
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div id="teamMembersList" class="space-y-4">
+                            <!-- Team members will be loaded here -->
+                            <div class="text-center py-8 text-gray-500">
+                                <i class="fas fa-users text-3xl mb-2"></i>
+                                <p>No team members yet. Invite someone to get started!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Actions -->
+            <div class="space-y-6">
+                <!-- Create Team -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Create New Team</h3>
+                    <p class="text-gray-600 mb-4">Create a new team to collaborate with different groups</p>
+                    <button onclick="showCreateTeamModal()" 
+                            class="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition flex items-center justify-center">
+                        <i class="fas fa-plus mr-2"></i>
+                        Create Team
+                    </button>
+                </div>
+
+                <!-- Team Invitations -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Pending Invitations</h3>
+                    <div id="pendingInvitations" class="space-y-3">
+                        <!-- Invitations will be loaded here -->
+                        <p class="text-gray-500 text-center py-4">No pending invitations</p>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <button onclick="exportTeamData()" 
+                                class="w-full flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                            <div class="flex items-center">
+                                <i class="fas fa-file-export text-blue-600 mr-3"></i>
+                                <span>Export Team Data</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </button>
+                        <button onclick="manageTeamRoles()" 
+                                class="w-full flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                            <div class="flex items-center">
+                                <i class="fas fa-user-shield text-green-600 mr-3"></i>
+                                <span>Manage Roles</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </button>
+                        <button onclick="teamSettings()" 
+                                class="w-full flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                            <div class="flex items-center">
+                                <i class="fas fa-cog text-purple-600 mr-3"></i>
+                                <span>Team Settings</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Tasks -->
+        <div class="mt-8 bg-white rounded-xl shadow-sm border border-gray-200">
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">Team Tasks</h2>
+            </div>
+            <div class="p-4">
+                <div id="teamTasks" class="space-y-4">
+                    <!-- Team tasks will be loaded here -->
+                    <div class="text-center py-8 text-gray-500">
+                        <i class="fas fa-tasks text-3xl mb-2"></i>
+                        <p>No team tasks yet. Assign tasks to team members to see them here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Invite Modal -->
+    <div id="inviteModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Invite Team Member</h3>
+                <button class="modal-close" onclick="hideInviteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="inviteForm">
+                    <div class="form-group">
+                        <label for="inviteEmail" class="form-label">Email Address</label>
+                        <input type="email" id="inviteEmail" class="form-control" 
+                               placeholder="Enter email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inviteRole" class="form-label">Role</label>
+                        <select id="inviteRole" class="form-control" required>
+                            <option value="member">Member</option>
+                            <option value="admin">Admin</option>
+                            <option value="manager">Manager</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inviteMessage" class="form-label">Message (Optional)</label>
+                        <textarea id="inviteMessage" class="form-control" rows="3"
+                                  placeholder="Add a personal message"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="hideInviteModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="sendInvitation()">Send Invitation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/auth-handler.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="team.js"></script>
+</body>
+</html>
