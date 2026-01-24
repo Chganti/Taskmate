@@ -2,12 +2,12 @@
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCtPSi0yNN4bkZ8A_yfjgIfoSCdvWSyJUE",
-  authDomain: "task-mate-dada6.firebaseapp.com",
-  projectId: "task-mate-dada6",
-  storageBucket: "task-mate-dada6.firebasestorage.app",
-  messagingSenderId: "920031950158",
-  appId: "1:920031950158:web:c7df6ff1d5ea21c5fc9a1f"
+  apiKey: "AIzaSyCW_IBDjX7ElRu0_8L3hyD-F1QqbqL3DrY",
+  authDomain: "task-mate-a9cea.firebaseapp.com",
+  projectId: "task-mate-a9cea",
+  storageBucket: "task-mate-a9cea.firebasestorage.app",
+  messagingSenderId: "392347089424",
+  appId: "1:392347089424:web:cea76c60003a9097a7a895"
 };
 
 // Check if Firebase is already initialized
